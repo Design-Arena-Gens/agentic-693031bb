@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JPEG Image Compressor & Resizer</title>
+    <meta name="description" content="Compress, resize, crop, and convert photos (JPG, PNG, HEIC, WEBP, PDF) entirely offline in your browser." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>???</text></svg>">
+
+    <!-- Cropper.js -->
+    <link href="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="container">
+      <h1>JPEG Image Compressor: Photo Resizer</h1>
+      <p class="sub">Compress, resize, crop, and convert photos instantly ? all in your browser.</p>
+    </header>
+
+    <main class="container grid">
+      <section class="panel">
+        <h2>1) Add Images</h2>
+        <div id="dropzone" class="drop">
+          <input id="fileInput" type="file" accept="image/*,.heic,.heif,.webp" multiple />
+          <p>Drag & drop images here, or click to browse</p>
+          <small>Supported: JPG, PNG, HEIC, WEBP</small>
+        </div>
+        <ul id="queue" class="queue"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>2) Edit & Settings</h2>
+        <div class="controls">
+          <div class="control">
+            <label>Output format</label>
+            <select id="format">
+              <option value="image/jpeg">JPEG (.jpg)</option>
+              <option value="image/png">PNG (.png)</option>
+              <option value="image/webp">WEBP (.webp)</option>
+              <option value="application/pdf">PDF (.pdf)</option>
+            </select>
+          </div>
+          <div class="control two">
+            <div>
+              <label>Width (px)</label>
+              <input id="width" type="number" min="1" placeholder="auto" />
+            </div>
+            <div>
+              <label>Height (px)</label>
+              <input id="height" type="number" min="1" placeholder="auto" />
+            </div>
+          </div>
+          <div class="control inline">
+            <label><input id="lockAspect" type="checkbox" checked /> Lock aspect ratio</label>
+          </div>
+          <div class="control">
+            <label>Quality (<span id="qVal">0.8</span>)</label>
+            <input id="quality" type="range" min="0.1" max="1" step="0.01" value="0.8" />
+          </div>
+          <div class="control two">
+            <button id="enableCrop" class="btn">Enable Crop</button>
+            <button id="resetCrop" class="btn secondary">Reset Crop</button>
+          </div>
+        </div>
+
+        <div class="preview">
+          <div class="canvasWrap">
+            <img id="cropImage" alt="Crop preview" />
+          </div>
+          <div class="meta">
+            <div><strong>Original:</strong> <span id="origMeta">?</span></div>
+            <div><strong>Output:</strong> <span id="outMeta">?</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>3) Process & Download</h2>
+        <div class="actions">
+          <button id="process" class="btn primary">Process</button>
+          <button id="downloadAll" class="btn">Download All</button>
+          <button id="clear" class="btn danger">Clear</button>
+        </div>
+        <div id="results" class="results"></div>
+      </section>
+    </main>
+
+    <footer class="container foot">
+      <small>All processing happens locally in your browser. No uploads.</small>
+    </footer>
+
+    <!-- External libraries -->
+    <script src="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+    <script src="/script.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>
